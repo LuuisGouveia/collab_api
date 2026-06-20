@@ -1,17 +1,43 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel
+from typing import Optional
+from datetime import date
+
 
 class ClientCreate(BaseModel):
-    client_nome: str
-    phone: str
-    address: str
-    email: EmailStr
+    cliente_nome: str
+    phone: Optional[str] = None
+    address: Optional[str] = None
+    email: Optional[str] = None
+    data_criacao: Optional[str] = date.today()
+
+    class Config:
+        from_attributes = True
+
+
+class ClientUpdate(BaseModel):
+    cliente_nome: str
+    phone: Optional[str] = None
+    address: Optional[str] = None
+    email: Optional[str] = None
+
+    class Config:
+        from_attributes = True
+
+
+class ClientDelete(BaseModel):
+    sk_cliente: int
+
+    class Config:
+        from_attributes = True
+
 
 class ClientResponse(BaseModel):
-    id: int
-    client_nome: str
-    phone: str
-    address: str
-    email: EmailStr
+    sk_cliente: int
+    cliente_nome: str
+    phone: Optional[str] = None
+    address: Optional[str] = None
+    email: Optional[str] = None
+    data_criacao: Optional[str] = None
 
     class Config:
         from_attributes = True
