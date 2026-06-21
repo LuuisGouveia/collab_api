@@ -15,6 +15,7 @@ class ClientCreate(BaseModel):
 
 
 class ClientUpdate(BaseModel):
+    sk_cliente: int
     cliente_nome: str
     phone: Optional[str] = None
     address: Optional[str] = None

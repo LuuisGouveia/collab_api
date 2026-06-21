@@ -6,7 +6,7 @@ from datetime import date
 
 
 def get_all_clients(db: Session):
-    stmt = select(Client)
+    stmt = select(Client).order_by(Client.sk_cliente)
     result = db.execute(stmt)
     print("result carregado")
     return result.scalars().all()
@@ -30,7 +30,11 @@ def create_client(db: Session, client: ClientCreate):
     db.add(db_client)
     db.commit()
     db.refresh(db_client)
-    result = select(Client).where(Client.sk_cliente == db_client.sk_cliente)
+    result = (
+        select(Client)
+        .where(Client.sk_cliente == db_client.sk_cliente)
+        .order_by(db_client.sk_cliente)
+    )
     return result
 
 
@@ -48,7 +52,11 @@ def update_client(db: Session, client: ClientUpdate):
     db.execute(stmt)
     db.commit()
     db.refresh(Client)
-    result = select(Client).where(Client.sk_cliente == client.sk_cliente)
+    result = (
+        select(Client)
+        .where(Client.sk_cliente == client.sk_cliente)
+        .order_by(client.sk_cliente)
+    )
     return result
 
 
