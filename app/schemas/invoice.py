@@ -4,7 +4,10 @@ from datetime import datetime
 
 class InvoiceCreate(BaseModel):
     sk_cliente: int
+    cliente_nome: str
     valor_total: float
+    data_criacao: str
+    observacoes: str
 
     class Config:
         from_attributes: True
@@ -13,7 +16,10 @@ class InvoiceCreate(BaseModel):
 class InvoiceUpdate(BaseModel):
     id: int
     sk_cliente: int
+    cliente_nome: str
     valor_total: float
+    data_criacao: str
+    observacoes: str
 
     class Config:
         from_attributes: True
@@ -29,8 +35,10 @@ class InvoiceDelete(BaseModel):
 class InvoiceResponse(BaseModel):
     id: int
     sk_cliente: int
+    cliente_nome: str
     valor_total: float
-    data_criacao: datetime | str | None = None
+    data_criacao: str
+    observacoes: str
 
     class Config:
         from_attributes: True
