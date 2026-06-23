@@ -26,14 +26,16 @@ def create_job(db: Session, data: JobCreate):
     db_Job = Job(
         data_entrega=data.data_entrega,
         sk_cliente=data.sk_cliente,
+        cliente_nome=data.cliente_nome,
         sk_servico=data.sk_servico,
+        servico_descricao=data.servico_descricao,
         paciente_nome=data.paciente_nome,
         quantidade=data.quantidade,
         valor_unitario=data.valor_unitario,
         valor_total=data.valor_total,
         dentist_id=data.dentist_id,
         invoice_id=data.invoice_id,
-    )
+        )
     db.add(db_Job)
     db.commit()
     db.refresh(db_Job)
@@ -42,23 +44,39 @@ def create_job(db: Session, data: JobCreate):
 
 
 def update_job(db: Session, data: JobUpdate):
+    db_Job = Job(
+        data_entrega=data.data_entrega,
+        sk_cliente=data.sk_cliente,
+        cliente_nome=data.cliente_nome,
+        sk_servico=data.sk_servico,
+        servico_descricao=data.servico_descricao,
+        paciente_nome=data.paciente_nome,
+        quantidade=data.quantidade,
+        valor_unitario=data.valor_unitario,
+        valor_total=data.valor_total,
+        dentist_id=data.dentist_id,
+        invoice_id=data.invoice_id,
+        )
     stmt = (
         update(Job)
-        .where(Job.id_fato == data.id_fato)
+        .where(Job.id_fato == db_Job.id_fato)
         .values(
-            data_entrega=data.data_entrega,
-            sk_cliente=data.sk_cliente,
+            data_entrega=db_Job.data_entrega,
+            sk_cliente=db_Job.sk_cliente,
+            cliente_nome=db_Job.cliente_nome,
             sk_servico=data.sk_servico,
-            paciente_nome=data.paciente_nome,
-            quantidade=data.quantidade,
-            valor_unitario=data.valor_unitario,
-            valor_total=data.valor_total,
-            dentist_id=data.dentist_id,
+            servico_descricao=db_Job.servico_descricao,
+            paciente_nome=db_Job.paciente_nome,
+            quantidade=db_Job.quantidade,
+            valor_unitario=db_Job.valor_unitario,
+            valor_total=db_Job.valor_total,
+            dentist_id=db_Job.dentist_id,
+            invoice_id=db_Job.invoice_id,
         )
     )
     db.execute(stmt)
     db.commit()
-    db.refresh(Job)
+    db.refresh(db_Job)
     result = select(Job).where(Job.id_fato == data.id_fato)
     return result
 

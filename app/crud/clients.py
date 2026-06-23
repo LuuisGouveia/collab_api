@@ -39,31 +39,41 @@ def create_client(db: Session, client: ClientCreate):
 
 
 def update_client(db: Session, client: ClientUpdate):
+    db_client = Client(
+        cliente_nome=client.cliente_nome,
+        phone=client.phone,
+        address=client.address,
+        email=client.email,
+        data_criacao=str(date.today()),
+    )
     stmt = (
         update(Client)
-        .where(Client.sk_cliente == client.sk_cliente)
+        .where(Client.sk_cliente == db_client.sk_cliente)
         .values(
-            cliente_nome=client.cliente_nome,
-            phone=client.phone,
-            email=client.email,
-            address=client.address,
+            cliente_nome=db_client.cliente_nome,
+            phone=db_client.phone,
+            email=db_client.email,
+            address=db_client.address,
         )
     )
     db.execute(stmt)
     db.commit()
-    db.refresh(Client)
-    result = (
-        select(Client)
-        .where(Client.sk_cliente == client.sk_cliente)
-        .order_by(client.sk_cliente)
-    )
-    return result
+    db.refresh(db_client)
+    
+    return db_client
 
 
 def delete_client(db: Session, client: ClientDelete):
-    stmt = delete(Client).where(Client.sk_cliente == client.sk_cliente)
+    db_client = Client(
+        cliente_nome=client.cliente_nome,
+        phone=client.phone,
+        address=client.address,
+        email=client.email,
+        data_criacao=str(date.today()),
+    )
+    stmt = delete(Client).where(Client.sk_cliente == db_client.sk_cliente)
     db.execute(stmt)
     db.commit()
-    db.refresh(Client)
+    db.refresh(db_client)
     result = f"CLiente excluido com sucesso"
     return result

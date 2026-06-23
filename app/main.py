@@ -4,6 +4,7 @@ from app.api.v1.endpoints import worktypes
 from app.api.v1.endpoints import pricerule
 from app.api.v1.endpoints import jobs
 from app.api.v1.endpoints import invoices
+from app.api.v1.endpoints import dentists
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="collab_api")
@@ -28,7 +29,7 @@ app.include_router(worktypes.router, prefix="/api/v1/endpoints", tags=["worktype
 app.include_router(pricerule.router, prefix="/api/v1/endpoints", tags=["price-rules"])
 app.include_router(jobs.router, prefix="/api/v1/endpoints", tags=["jobs"])
 app.include_router(invoices.router, prefix="/api/v1/endpoints", tags=["invoices"])
-
+app.include_router(dentists.router, prefix="/api/v1/endpoints", tags=["dentists"])
 
 @app.get("/")
 def root():

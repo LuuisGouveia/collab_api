@@ -37,20 +37,26 @@ def create_invoice(db: Session, data: InvoiceCreate):
 
 
 def update_invoice(db: Session, data: InvoiceUpdate):
+    db_Invoice = Invoice(
+        sk_cliente=data.sk_cliente,
+        valor_total=data.valor_total,
+        data_criacao=data.data_criacao,
+        observacoes=data.observacoes,
+    )
     stmt = (
         update(Invoice)
-        .where(Invoice.id == data.id)
+        .where(Invoice.id == db_Invoice.id)
         .values(
-            sk_cliente=data.sk_cliente,
-            cliente_nome=data.cliente_nome,
-            valor_total=data.valor_total,
-            data_criacao=data.data_criacao,
-            observacoes=data.observacoes,
+            sk_cliente=db_Invoice.sk_cliente,
+            cliente_nome=db_Invoice.cliente_nome,
+            valor_total=db_Invoice.valor_total,
+            data_criacao=db_Invoice.data_criacao,
+            observacoes=db_Invoice.observacoes,
         )
     )
     db.execute(stmt)
     db.commit()
-    db.refresh(Invoice)
+    db.refresh(db_Invoice)
     result = select(Invoice).where(Invoice.id == data.id)
     return result
 

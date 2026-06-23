@@ -1,9 +1,9 @@
 from pydantic import BaseModel
-
+from typing import Optional
 
 class WorkTypeCreate(BaseModel):
     servico_descricao: str
-
+    valor_padrao: Optional[int] | None = None
     class Config:
         from_attributes = True
 
@@ -11,6 +11,7 @@ class WorkTypeCreate(BaseModel):
 class WorkTypeUpdate(BaseModel):
     sk_servico: int
     servico_descricao: str
+    valor_padrao: Optional[int] | None = None
 
     class Config:
         from_attributes = True
@@ -26,6 +27,7 @@ class WorkTypeDelete(BaseModel):
 class WorkTypeResponse(BaseModel):
     sk_servico: int
     servico_descricao: str
+    valor_padrao: Optional[int] | None = None
 
     class Config:
         from_attributes = True

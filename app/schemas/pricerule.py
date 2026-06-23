@@ -3,7 +3,9 @@ from pydantic import BaseModel
 
 class PriceRuleCreate(BaseModel):
     sk_cliente: int
+    cliente_nome: str
     sk_servico: int
+    servico_descricao: str
     valor: float
 
     class Config:
@@ -12,7 +14,9 @@ class PriceRuleCreate(BaseModel):
 
 class PriceRuleUpdate(BaseModel):
     sk_cliente: int
+    cliente_nome: str
     sk_servico: int
+    servico_descricao: str
     valor: float
 
     class Config:
@@ -20,7 +24,7 @@ class PriceRuleUpdate(BaseModel):
 
 
 class PriceRuleDelete(BaseModel):
-    sk_servico: int
+    id: int
 
     class Config:
         from_attributes = True
@@ -28,7 +32,9 @@ class PriceRuleDelete(BaseModel):
 
 class PriceRuleResponse(BaseModel):
     sk_cliente: int
+    cliente_nome: str
     sk_servico: int
+    servico_descricao: str
     valor: float
 
     class Config:
