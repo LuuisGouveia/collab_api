@@ -37,7 +37,7 @@ class InvoiceResponse(BaseModel):
     sk_cliente: int
     cliente_nome: str
     valor_total: float
-    data_criacao: str
+    data_criacao: datetime
     observacoes: str
 
     class Config:

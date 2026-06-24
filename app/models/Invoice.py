@@ -8,5 +8,5 @@ class Invoice(Base):
     sk_cliente = Column(Integer)
     cliente_nome = Column(String)
     valor_total = Column(Float)
-    data_criacao = Column(Date)
+    data_criacao = Column(String)
     observacoes = Column(String)

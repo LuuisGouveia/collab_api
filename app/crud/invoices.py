@@ -25,6 +25,7 @@ def get_invoice_by_id(db: Session, data: InvoiceDelete):
 def create_invoice(db: Session, data: InvoiceCreate):
     db_Invoice = Invoice(
         sk_cliente=data.sk_cliente,
+        cliente_nome=data.cliente_nome,
         valor_total=data.valor_total,
         data_criacao=data.data_criacao,
         observacoes=data.observacoes,
@@ -32,13 +33,13 @@ def create_invoice(db: Session, data: InvoiceCreate):
     db.add(db_Invoice)
     db.commit()
     db.refresh(db_Invoice)
-    result = select(Invoice).where(Invoice.id == db_Invoice.id)
-    return result
+    return db_Invoice
 
 
 def update_invoice(db: Session, data: InvoiceUpdate):
     db_Invoice = Invoice(
         sk_cliente=data.sk_cliente,
+        cliente_nome=data.cliente_nome,
         valor_total=data.valor_total,
         data_criacao=data.data_criacao,
         observacoes=data.observacoes,

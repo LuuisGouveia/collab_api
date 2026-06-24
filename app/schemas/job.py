@@ -20,7 +20,9 @@ class JobCreate(BaseModel):
 class JobUpdate(BaseModel):
     data_entrega: datetime | str | None = None
     sk_cliente: int
+    cliente_nome: str
     sk_servico: int
+    servico_descricao: str
     paciente_nome: str
     quantidade: int
     valor_unitario: float

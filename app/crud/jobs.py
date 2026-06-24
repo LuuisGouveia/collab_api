@@ -44,6 +44,7 @@ def create_job(db: Session, data: JobCreate):
 
 
 def update_job(db: Session, data: JobUpdate):
+    
     db_Job = Job(
         data_entrega=data.data_entrega,
         sk_cliente=data.sk_cliente,
@@ -75,10 +76,10 @@ def update_job(db: Session, data: JobUpdate):
         )
     )
     db.execute(stmt)
+    db_Job=db.merge(db_Job)
     db.commit()
     db.refresh(db_Job)
-    result = select(Job).where(Job.id_fato == data.id_fato)
-    return result
+    return db_Job
 
 
 def delete_job(db: Session, data: JobDelete):
