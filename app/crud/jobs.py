@@ -5,8 +5,9 @@ from app.schemas.job import (
     JobCreate,
     JobDelete,
     JobUpdate,
+    JobInvoiceUpdate,
 )
-
+from app.schemas.invoice import InvoiceDelete
 
 def get_all_jobs(db: Session):
     stmt = select(Job)
@@ -46,6 +47,7 @@ def create_job(db: Session, data: JobCreate):
 def update_job(db: Session, data: JobUpdate):
     
     db_Job = Job(
+        id_fato=data.id_fato,
         data_entrega=data.data_entrega,
         sk_cliente=data.sk_cliente,
         cliente_nome=data.cliente_nome,
@@ -80,6 +82,21 @@ def update_job(db: Session, data: JobUpdate):
     db.commit()
     db.refresh(db_Job)
     return db_Job
+
+def update_invoice_job(db: Session, data: InvoiceDelete):
+
+    
+    stmt = (
+        update(Job)
+        .where(Job.invoice_id == data.id)
+        .values(
+            invoice_id=None
+        )
+    )
+    db.execute(stmt)
+    db.commit()
+    return f'Trabalho desvinculado de Nota'
+
 
 
 def delete_job(db: Session, data: JobDelete):

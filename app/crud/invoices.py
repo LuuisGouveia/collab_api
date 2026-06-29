@@ -6,6 +6,9 @@ from app.schemas.invoice import (
     InvoiceDelete,
     InvoiceUpdate,
 )
+from app.crud.jobs import update_invoice_job
+from app.models.Job import Job
+from app.schemas.job import JobInvoiceUpdate
 
 
 def get_all_invoices(db: Session):
@@ -63,9 +66,9 @@ def update_invoice(db: Session, data: InvoiceUpdate):
 
 
 def delete_Invoice(db: Session, data: InvoiceDelete):
+    update_invoice_job(db=db, data=data)
     stmt = delete(Invoice).where(Invoice.id == data.id)
     db.execute(stmt)
     db.commit()
-    db.refresh(Invoice)
     result = f"Trabalho excluido com sucesso"
     return result

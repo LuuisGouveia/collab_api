@@ -18,6 +18,7 @@ class JobCreate(BaseModel):
 
 
 class JobUpdate(BaseModel):
+    id_fato: int
     data_entrega: datetime | str | None = None
     sk_cliente: int
     cliente_nome: str
@@ -54,6 +55,12 @@ class JobResponse(BaseModel):
     valor_total: float
     dentist_id: int | None = None
     invoice_id: int | None = None
+
+    class Config:
+        from_attributes: True
+
+class JobInvoiceUpdate(BaseModel):
+    invoice_id: int
 
     class Config:
         from_attributes: True
